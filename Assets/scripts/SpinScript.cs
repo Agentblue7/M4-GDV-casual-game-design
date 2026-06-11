@@ -19,17 +19,14 @@ public class SlotMachine : MonoBehaviour
     {
         spinning = true;
 
-        yield return StartCoroutine(reels[0].Spin(1.5f));
-        yield return StartCoroutine(reels[1].Spin(2.0f));
-        yield return StartCoroutine(reels[2].Spin(2.5f));
+        StartCoroutine(reels[0].Spin(1.5f));
+        StartCoroutine(reels[1].Spin(2.0f));
+        StartCoroutine(reels[2].Spin(2.5f));
 
-        CheckWin();
+        yield return new WaitForSeconds(2.6f);
+
+        Debug.Log("Finished spinning");
 
         spinning = false;
-    }
-
-    void CheckWin()
-    {
-        Debug.Log("Checking Win...");
     }
 }

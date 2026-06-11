@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: cherry
   m_EditorClassIdentifier: 
   symbolName: cherry
-  sprite: {fileID: 0}
+  sprite: {fileID: -2200578972133874485, guid: 8967cdeff7ea5eb46b53abdf3261214e, type: 3}
   payout: 10

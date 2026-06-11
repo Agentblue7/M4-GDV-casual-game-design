@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Bell
   m_EditorClassIdentifier: 
   symbolName: Bell
-  sprite: {fileID: 0}
+  sprite: {fileID: 8141669507145989528, guid: c8bb6e99f71be12448e2db1830ad4d5c, type: 3}
   payout: 25

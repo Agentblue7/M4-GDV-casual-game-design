@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Lemon
   m_EditorClassIdentifier: 
   symbolName: Lemon
-  sprite: {fileID: 0}
+  sprite: {fileID: -4128064433463947988, guid: 0ad062bc6b8471044b9890ced133e369, type: 3}
   payout: 15

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: BAR
   m_EditorClassIdentifier: 
   symbolName: BAR
-  sprite: {fileID: 0}
+  sprite: {fileID: -4643403689271706563, guid: 572c0268988f9d84f8eb6220899d7202, type: 3}
   payout: 50
