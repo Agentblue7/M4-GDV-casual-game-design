@@ -5,12 +5,23 @@ public class SlotMachine : MonoBehaviour
 {
     public Reel[] reels;
 
+    public int credits = 100;
+    public int bet = 5;
+
     private bool spinning;
 
     public void Spin()
     {
         if (spinning)
             return;
+
+        if (credits < bet)
+        {
+            Debug.Log("Not enough credits!");
+            return;
+        }
+
+        credits -= bet;
 
         StartCoroutine(SpinRoutine());
     }
@@ -25,8 +36,42 @@ public class SlotMachine : MonoBehaviour
 
         yield return new WaitForSeconds(2.6f);
 
-        Debug.Log("Finished spinning");
+        CheckWin();
 
         spinning = false;
+    }
+
+    private void CheckWin()
+    {
+        SymbolData a = reels[0].CurrentSymbol.symbolData;
+        SymbolData b = reels[1].CurrentSymbol.symbolData;
+        SymbolData c = reels[2].CurrentSymbol.symbolData;
+
+        Debug.Log(
+            $"{a.symbolName} | {b.symbolName} | {c.symbolName}"
+        );
+
+        if (a == b && b == c)
+        {
+            credits += a.payout;
+
+            Debug.Log(
+                $"JACKPOT! Won {a.payout} credits"
+            );
+        }
+        else if (a == b || b == c || a == c)
+        {
+            credits += bet * 2;
+
+            Debug.Log(
+                $"Small Win! Credits: {credits}"
+            );
+        }
+        else
+        {
+            Debug.Log(
+                $"No Win. Credits: {credits}"
+            );
+        }
     }
 }

@@ -16,6 +16,8 @@ public class Reel : MonoBehaviour
     private ReelSymbol[] symbols;
     private bool spinning;
 
+    public ReelSymbol CurrentSymbol { get; private set; }
+
     private void Start()
     {
         symbols = GetComponentsInChildren<ReelSymbol>();
@@ -50,6 +52,10 @@ public class Reel : MonoBehaviour
         yield return new WaitForSeconds(duration);
 
         spinning = false;
+
+        SnapToGrid();
+
+        CurrentSymbol = GetCenterSymbol();
     }
 
     private void PopulateReel()
@@ -76,9 +82,7 @@ public class Reel : MonoBehaviour
                  .anchoredPosition.y;
 
             if (y > highestY)
-            {
                 highestY = y;
-            }
         }
 
         RectTransform rect =
@@ -96,5 +100,47 @@ public class Reel : MonoBehaviour
         symbol.SetSymbol(
             availableSymbols[randomIndex]
         );
+    }
+
+    private void SnapToGrid()
+    {
+        foreach (ReelSymbol symbol in symbols)
+        {
+            RectTransform rect =
+                symbol.GetComponent<RectTransform>();
+
+            float snappedY =
+                Mathf.Round(rect.anchoredPosition.y / symbolHeight)
+                * symbolHeight;
+
+            rect.anchoredPosition =
+                new Vector2(
+                    rect.anchoredPosition.x,
+                    snappedY
+                );
+        }
+    }
+
+    private ReelSymbol GetCenterSymbol()
+    {
+        ReelSymbol closest = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (ReelSymbol symbol in symbols)
+        {
+            float distance =
+                Mathf.Abs(
+                    symbol.GetComponent<RectTransform>()
+                          .anchoredPosition.y
+                );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closest = symbol;
+            }
+        }
+
+        return closest;
     }
 }

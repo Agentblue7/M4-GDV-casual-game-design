@@ -2100,6 +2100,8 @@ MonoBehaviour:
   - {fileID: 1164783542}
   - {fileID: 224926863}
   - {fileID: 813396279}
+  credits: 100
+  bet: 5
 --- !u!1 &1037601145
 GameObject:
   m_ObjectHideFlags: 0
